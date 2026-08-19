@@ -1,0 +1,1 @@
+export default function RatingStars({value=0,onChange,readonly=false,size="normal"}){return <div className={`rating-stars ${size}`} aria-label={`${value} out of 5 stars`}>{[1,2,3,4,5].map(star=><button type="button" disabled={readonly} className={star<=value?"filled":""} onClick={()=>onChange?.(star)} key={star} aria-label={`${star} stars`}>★</button>)}</div>}

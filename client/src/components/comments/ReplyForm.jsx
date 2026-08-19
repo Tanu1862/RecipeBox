@@ -1,0 +1,3 @@
+import{useState}from"react";import{useDispatch}from"react-redux";import{addReply}from"../../features/comments/commentSlice";
+import{adjustCurrentCommentsCount}from"../../features/recipes/recipeSlice";
+export default function ReplyForm({commentId,onDone}){const[text,setText]=useState("");const dispatch=useDispatch();const submit=async e=>{e.preventDefault();if(!text.trim())return;const r=await dispatch(addReply({commentId,text}));if(addReply.fulfilled.match(r)){dispatch(adjustCurrentCommentsCount(1));setText("");onDone?.()}};return <form className="reply-form" onSubmit={submit}><input value={text} onChange={e=>setText(e.target.value)} maxLength="1000" placeholder="Write a reply…"/><button>Reply</button></form>}

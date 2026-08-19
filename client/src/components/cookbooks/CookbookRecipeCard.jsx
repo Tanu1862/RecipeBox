@@ -1,0 +1,1 @@
+import RecipeCard from"../recipes/RecipeCard";export default function CookbookRecipeCard({recipe,onRemove,canEdit}){return <RecipeCard recipe={recipe} actions={canEdit&&<button className="text-action danger-text" onClick={()=>onRemove(recipe)}>Remove</button>}/>} 

@@ -1,0 +1,1 @@
+import UserCard from"./UserCard";export default function FollowersModal({users=[],title="People",onClose}){return <div className="modal-backdrop" onClick={onClose}><div className="social-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={onClose}>×</button><h2>{title}</h2>{users.map(u=><UserCard key={u._id} user={u}/>)}</div></div>}

@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { followUser, getFollowStatus, unfollowUser } from "../controllers/followController.js";
+import { optionalAuth, protect } from "../middleware/authMiddleware.js";
+import validateRequest from "../middleware/validateRequest.js";
+import { userIdValidation } from "../validators/followValidators.js";
+import { rateLimit } from "express-rate-limit";
+const router = Router();
+const mutationLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: "draft-8", legacyHeaders: false });
+router.post("/:userId", mutationLimit, protect, userIdValidation, validateRequest, followUser);
+router.delete("/:userId", mutationLimit, protect, userIdValidation, validateRequest, unfollowUser);
+router.get("/:userId/status", optionalAuth, userIdValidation, validateRequest, getFollowStatus);
+export default router;

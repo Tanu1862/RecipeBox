@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { addComment, addReply, deleteComment, getComments, updateComment } from "../controllers/commentController.js";
+import { optionalAuth, protect } from "../middleware/authMiddleware.js";
+import validateRequest from "../middleware/validateRequest.js";
+import { commentIdValidation, recipeCommentValidation, replyValidation, updateCommentValidation } from "../validators/commentValidators.js";
+import { rateLimit } from "express-rate-limit";
+const router = Router();
+const mutationLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: "draft-8", legacyHeaders: false });
+router.post("/recipes/:recipeId/comments", mutationLimit, protect, recipeCommentValidation, validateRequest, addComment);
+router.get("/recipes/:recipeId/comments", optionalAuth, recipeCommentValidation.slice(0, 1), validateRequest, getComments);
+router.post("/comments/:commentId/replies", mutationLimit, protect, replyValidation, validateRequest, addReply);
+router.put("/comments/:commentId", mutationLimit, protect, updateCommentValidation, validateRequest, updateComment);
+router.delete("/comments/:commentId", mutationLimit, protect, commentIdValidation, validateRequest, deleteComment);
+export default router;

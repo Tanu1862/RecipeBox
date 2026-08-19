@@ -1,0 +1,1 @@
+import{Navigate,Outlet}from"react-router-dom";import{useSelector}from"react-redux";import Loader from"../components/common/Loader";export default function AdminRoute(){const{user,initialized,isAuthenticated}=useSelector(s=>s.auth);if(!initialized)return <Loader fullPage/>;return isAuthenticated&&user?.role==="admin"?<Outlet/>:<Navigate to="/" replace/>}

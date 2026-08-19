@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { getMyRating, getRatings, removeRating, setRating } from "../controllers/ratingController.js";
+import { optionalAuth, protect } from "../middleware/authMiddleware.js";
+import validateRequest from "../middleware/validateRequest.js";
+import { ratingValidation, recipeRatingIdValidation } from "../validators/ratingValidators.js";
+import { rateLimit } from "express-rate-limit";
+const router = Router();
+const mutationLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: "draft-8", legacyHeaders: false });
+router.put("/recipes/:recipeId/rating", mutationLimit, protect, ratingValidation, validateRequest, setRating);
+router.delete("/recipes/:recipeId/rating", mutationLimit, protect, recipeRatingIdValidation, validateRequest, removeRating);
+router.get("/recipes/:recipeId/ratings", optionalAuth, recipeRatingIdValidation, validateRequest, getRatings);
+router.get("/recipes/:recipeId/my-rating", protect, recipeRatingIdValidation, validateRequest, getMyRating);
+export default router;
