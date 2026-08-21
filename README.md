@@ -233,9 +233,9 @@ Screenshots must be captured from the deployed application; none are fabricated 
 ## Project attribution
 
 Author: `Tanveer Faruk Mujawar`  
-Institution/company: `[Your Institution or Internship Organization]`  
-Project repository: `[GitHub URL]`  
-Live application: `[Deployment URL]`
+Institution/company: `SHIVAJI UNIVERSITY, KOLHAPUR`  
+Project repository: `https://github.com/Tanu1862/RecipeBox`  
+Live application: `https://recipe-box-two-nu.vercel.app/`
 
 ## Future improvements
 
